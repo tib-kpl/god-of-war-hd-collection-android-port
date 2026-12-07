@@ -42,9 +42,9 @@ jobs:
         run: |
           set -euo pipefail
           export JOBS="$(nproc)"
-          scripts/build-android-runtime.sh
-          scripts/build-android-vkshim.sh
-          scripts/build-android-pfs.sh
+          bash scripts/build-android-runtime.sh
+          bash scripts/build-android-vkshim.sh
+          bash scripts/build-android-pfs.sh
 
       - name: Game modules from the latest published APK
         env:
