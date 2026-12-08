@@ -19,10 +19,21 @@ android {
         ndk { abiFilters += listOf("arm64-v8a") }
     }
     sourceSets["main"].jniLibs.directories.add("src/main/jniLibs")
+    signingConfigs {
+        System.getenv("RELEASE_KEYSTORE_FILE")?.let { ks ->
+            create("release") {
+                storeFile = file(ks)
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = "release"
+                keyPassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("debug")
+            // release key from the environment (CI); no key, no signing: never a debug key
+            System.getenv("RELEASE_KEYSTORE_FILE")?.let { signingConfig = signingConfigs.getByName("release") }
         }
     }
     compileOptions {
